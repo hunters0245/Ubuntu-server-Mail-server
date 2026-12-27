@@ -1,0 +1,58 @@
+#cloud-config
+autoinstall:
+  # version is an Autoinstall required field.
+  version: 1
+
+  apt:
+    fallback: offline-install
+
+  locale: en_US
+  keyboard:
+    layout: us
+
+  identity:
+    realname: 'vboxuser'
+    username: 'vboxuser'
+    password: '$6$MAq7QVIC/NUaWUxv$.jetr0d9jL26X2NAqM8D5jXnEhF2h4a7VWWxyB0eiZkkKpGYlZ1X.EaRs3/74M2X5OiNItLFMbCA4noonWNUm0'
+    hostname: 'mailserver'
+
+  shutdown: reboot
+
+  storage:
+    layout:
+      name: direct
+    swap:
+      size: 0
+
+
+
+
+
+  # Custom Commands.
+  late-commands:
+    - cp /cdrom/vboxpostinstall.sh /target/root/vboxpostinstall.sh
+    - chmod +x /target/root/vboxpostinstall.sh
+    - curtin in-target --target=/target -- /bin/bash /root/vboxpostinstall.sh --direct
+
+  # Additional cloud-init configuration affecting the target system can be supplied
+  # underneath a user-data section inside of autoinstall.
+  user-data:
+
+    users:
+      - name: root
+        primary_group: root
+        groups: sudo
+        lock-passwd: false
+        passwd: '$6$/86XfIyTDQz67vIf$7CLPGcI8DXPs015sx2oGMCl6vd1f6RD7yLPLrCh.tdWM0OJMLueiyc0HmgL7tCwKYFp99BXQeJX2qy5LSTFtw1'
+        uid: 0
+
+
+    timezone: Etc/UTC
+
+
+
+    ntp:
+
+
+        enabled: true
+
